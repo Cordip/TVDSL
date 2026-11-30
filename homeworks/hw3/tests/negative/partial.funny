@@ -1,0 +1,7 @@
+function sample(a: int[]) returns r: int uses early, item, arr {
+    early = item;
+    item = 1;
+    arr[0] = 42;
+    r = missing + 1;
+    r = length(0);
+}

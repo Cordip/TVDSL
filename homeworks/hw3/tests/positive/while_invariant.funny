@@ -1,0 +1,6 @@
+function count_up(n: int) returns r: int {
+    r = 0;
+    while (r < n) invariant r >= 0 {
+        r = r + 1;
+    }
+}

@@ -1,0 +1,3 @@
+function arithmetic(x: int) returns r: int {
+    r = -(x + 1) * 2 / 3 - 4;
+}

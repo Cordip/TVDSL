@@ -1,0 +1,3 @@
+function sample(a: int[]) returns r: int {
+    r = a;
+}

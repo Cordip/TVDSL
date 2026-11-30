@@ -1,0 +1,3 @@
+function infer_missing() returns r: int uses tmp {
+    r = 0;
+}

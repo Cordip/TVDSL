@@ -1,0 +1,5 @@
+nonnegative(n: int) => n >= 0;
+
+function identity(n: int) requires nonnegative(n) returns r: int {
+    r = n;
+}

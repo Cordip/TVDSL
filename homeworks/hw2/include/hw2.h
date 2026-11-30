@@ -186,4 +186,12 @@ typedef enum { AST_TREE, AST_DOT } AstFormat;
    line breaks; the caller owns output and checks its write status. */
 void ast_print(FILE *output, const Node *node, AstFormat format);
 
+/* Write extra fields before the position on each tree definition line. The
+   callback receives borrowed pointers and writes to output, without a newline.
+ */
+typedef void (*AstTreeAnnotation)(FILE *output, const Node *node,
+                                  const void *context);
+void ast_print_tree_annotated(FILE *output, const Node *node,
+                              AstTreeAnnotation annotate, const void *context);
+
 #endif

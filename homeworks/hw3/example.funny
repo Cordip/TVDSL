@@ -1,0 +1,13 @@
+function count_and_copy(a: int[]) returns count: int, copy: int[] {
+    count = length(a);
+    copy = a;
+}
+
+function head_or_zero(a: int[]) returns r: int uses count, copy {
+    count, copy = count_and_copy(a);
+    if (count > 0) {
+        r = copy[0];
+    } else {
+        r = 0;
+    }
+}

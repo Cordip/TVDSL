@@ -1,0 +1,4 @@
+function array_update(a: int[]) returns r: int[] {
+    r = a;
+    r[0] = 42;
+}

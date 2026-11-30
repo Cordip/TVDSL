@@ -1,0 +1,4 @@
+function assert_example(n: int) returns r: int {
+    assert n >= 0;
+    r = n;
+}

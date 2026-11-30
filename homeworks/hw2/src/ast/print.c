@@ -60,6 +60,8 @@ typedef struct {
 typedef struct {
   FILE *out;
   AstFormat format;
+  AstTreeAnnotation annotate;
+  const void *context;
   NodeRef *nodes;
   size_t count, capacity, current;
   size_t *slots;
@@ -152,6 +154,9 @@ static void finish_header(Printer *p) {
     } else {
       const Node *node = p->nodes[p->current].node;
 
+      if (p->annotate) {
+        p->annotate(p->out, node, p->context);
+      }
       fprintf(p->out, " @%zu:%zu [#%zu]\n", node->line, node->column,
               p->current);
     }
@@ -383,8 +388,12 @@ static void print_tree(Printer *p) {
   free(stack);
 }
 
-void ast_print(FILE *output, const Node *node, AstFormat format) {
-  Printer printer = {.out = output, .format = format};
+static void print_ast(FILE *output, const Node *node, AstFormat format,
+                      AstTreeAnnotation annotate, const void *context) {
+  Printer printer = {.out = output,
+                     .format = format,
+                     .annotate = annotate,
+                     .context = context};
 
   if (node) {
     register_node(&printer, node);
@@ -409,4 +418,13 @@ void ast_print(FILE *output, const Node *node, AstFormat format) {
   free(printer.nodes);
   free(printer.slots);
   free(printer.children);
+}
+
+void ast_print(FILE *output, const Node *node, AstFormat format) {
+  print_ast(output, node, format, NULL, NULL);
+}
+
+void ast_print_tree_annotated(FILE *output, const Node *node,
+                              AstTreeAnnotation annotate, const void *context) {
+  print_ast(output, node, AST_TREE, annotate, context);
 }

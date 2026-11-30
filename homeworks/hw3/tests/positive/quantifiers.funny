@@ -1,0 +1,4 @@
+function quantified() returns r: int {
+    assert forall (i: int | exists (j: int | i <= j));
+    r = 0;
+}

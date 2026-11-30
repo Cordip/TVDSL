@@ -1,0 +1,7 @@
+function call_add(x: int) returns r: int {
+    r = add(x, 1);
+}
+
+function add(a: int, b: int) returns r: int {
+    r = a + b;
+}

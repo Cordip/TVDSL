@@ -1,0 +1,14 @@
+count_and_copy(a: int[]) → (count: int, copy: int[])
+└── Body
+    ├── count = length(a): int
+    └── copy = a: int[]
+
+head_or_zero(a: int[]) → r: int
+├── Locals
+│   ├── count: int
+│   └── copy: int[]
+└── Body
+    ├── count, copy = count_and_copy(a): (int, int[])
+    └── if count > 0: bool
+        ├── then → r = copy[0]: int
+        └── else → r = 0: int

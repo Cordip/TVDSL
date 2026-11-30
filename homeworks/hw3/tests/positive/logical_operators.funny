@@ -1,0 +1,7 @@
+function logic() returns r: int {
+    if (not false and true or false -> true) {
+        r = 1;
+    } else {
+        r = 0;
+    }
+}

@@ -1,0 +1,4 @@
+function assume_example(n: int) returns r: int {
+    assume n >= 0;
+    r = n;
+}

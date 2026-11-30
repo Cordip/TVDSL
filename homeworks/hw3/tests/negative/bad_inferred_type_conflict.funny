@@ -1,0 +1,5 @@
+function infer_conflict(a: int[]) returns r: int uses tmp {
+    tmp = 1;
+    tmp = a;
+    r = tmp;
+}

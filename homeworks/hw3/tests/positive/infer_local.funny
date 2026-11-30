@@ -1,0 +1,4 @@
+function infer_local() returns r: int uses tmp {
+    tmp = 1;
+    r = tmp + 1;
+}

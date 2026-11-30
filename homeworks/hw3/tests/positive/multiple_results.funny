@@ -1,0 +1,8 @@
+function pair(a: int[]) returns n: int, b: int[] {
+    n = 1;
+    b = a;
+}
+
+function call_pair(a: int[]) returns n: int, b: int[] {
+    n, b = pair(a);
+}

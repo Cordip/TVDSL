@@ -1,0 +1,7 @@
+function nonnegative_part(n: int) returns r: int {
+    if (n < 0) {
+        r = 0;
+    } else {
+        r = n;
+    }
+}

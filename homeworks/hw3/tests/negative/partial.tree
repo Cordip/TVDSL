@@ -1,0 +1,11 @@
+sample(a: int[]) → r: int
+├── Locals
+│   ├── early: ?
+│   ├── item: int
+│   └── arr: int[]
+└── Body
+    ├── early = item: ?
+    ├── item = 1: int
+    ├── arr[0] = 42: int  →  arr: int[]
+    ├── r = missing + 1: ?
+    └── r = length(0): ?

@@ -1,0 +1,4 @@
+function sample() returns r: int uses tmp: int, tmp: int {
+    tmp = 1;
+    r = tmp;
+}
